@@ -1,0 +1,30 @@
+services:
+  kindle-weather:
+    image: ghcr.io/simonxander/kindle-oasis-dashboard:latest
+    container_name: kindle-oasis-dashboard
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      # 必填：中央氣象署開放資料平臺 API 授權碼 (https://opendata.cwa.gov.tw/)
+      CWA_API_KEY: "${CWA_API_KEY:-}"
+      # 臺灣縣市名稱（自動將「台」轉為「臺」，例如：臺北市、新北市、桃園市、臺中市、高雄市）
+      LOCATION_NAME: "${LOCATION_NAME:-臺北市}"
+      # 選填：畫面左上角自訂顯示名稱（留空則顯示 LOCATION_NAME）
+      DISPLAY_NAME: "${DISPLAY_NAME:-}"
+      # 選填：指定觀測站名稱（留空會自動挑選該縣市平地代表站）
+      STATION_NAME: "${STATION_NAME:-}"
+      # 重點通勤時段（0-23，可填如 12、19 或 19:00）
+      MORNING_HOUR: "${MORNING_HOUR:-8}"
+      NOON_HOUR: "${NOON_HOUR:-12}"
+      OFFWORK_HOUR: "${OFFWORK_HOUR:-19}"
+      # Kindle Oasis 9/10 代 (7 吋) 橫向解析度
+      WIDTH: "${WIDTH:-1680}"
+      HEIGHT: "${HEIGHT:-1264}"
+      # 若越獄使用 eips -g 直寫直向 Framebuffer，可設為 90 或 270（依實體翻頁鍵方向而定）
+      ROTATE: "${ROTATE:-0}"
+      # 深色模式（true/false）
+      DARK_MODE: "${DARK_MODE:-false}"
+      # 氣象資料快取秒數（預設 900 秒 = 15 分鐘）
+      CACHE_TTL_SECONDS: "${CACHE_TTL_SECONDS:-900}"
+      TZ: "Asia/Taipei"
