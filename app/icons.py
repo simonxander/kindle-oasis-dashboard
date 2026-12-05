@@ -120,7 +120,7 @@ def draw_weather_icon(
     S = size * scale
     icon_img = Image.new("L", (S, S), color=bg_color)
     draw = ImageDraw.Draw(icon_img)
-    stroke = max(4, round(S * 0.042))
+    stroke = max(5, round(S * 0.056))
     ink = 0
     kind = classify_cwa_weather_code(weather_code, weather_text)
 
